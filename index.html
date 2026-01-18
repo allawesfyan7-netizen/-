@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنصة التقنية 2026 | APK & Tech Content</title>
+    
+    <!-- SEO JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "TECHPLATFORM",
+      "url": "https://techplatform.com",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://techplatform.com/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#0A0A0A] text-gray-100 font-['IBM_Plex_Sans_Arabic'] overflow-x-hidden">
+
+    <div id="nav-drawer" class="fixed inset-0 z-[100] bg-black/95 backdrop-blur-2xl translate-x-full transition-transform duration-500 ease-in-out flex flex-col items-center justify-center space-y-8">
+        <button id="close-drawer" class="absolute top-8 left-8 text-white hover:text-[#FF5E00] transition-transform hover:rotate-90">
+            <i data-lucide="x" class="w-12 h-12"></i>
+        </button>
+        <nav class="flex flex-col items-center space-y-8 text-3xl font-bold">
+            <a href="index.html" class="nav-link-item hover:text-[#FF5E00] opacity-0 translate-y-4">الرئيسية</a>
+            <a href="#" class="nav-link-item hover:text-[#FF5E00] opacity-0 translate-y-4">تطبيقات APK</a>
+            <a href="#" class="nav-link-item hover:text-[#FF5E00] opacity-0 translate-y-4">أدوات تقنية</a>
+            <a href="#" class="nav-link-item hover:text-[#FF5E00] opacity-0 translate-y-4">كتب برمجية</a>
+            <a href="admin.html" class="nav-link-item hover:text-[#FF5E00] opacity-0 translate-y-4 text-[#FF5E00]">لوحة التحكم</a>
+        </nav>
+        <div class="mt-12 flex gap-6 opacity-0 translate-y-4 drawer-footer">
+            <a href="#" class="text-gray-400 hover:text-[#FF5E00]"><i data-lucide="github" class="w-8 h-8"></i></a>
+            <a href="#" class="text-gray-400 hover:text-[#FF5E00]"><i data-lucide="twitter" class="w-8 h-8"></i></a>
+            <a href="#" class="text-gray-400 hover:text-[#FF5E00]"><i data-lucide="mail" class="w-8 h-8"></i></a>
+        </div>
+    </div>
+
+    <header id="main-header" class="fixed top-0 w-full z-50 border-b border-white/5 transition-all duration-300">
+        <div class="container mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <button id="open-drawer" class="p-2 group" aria-label="Open Menu">
+                    <div class="space-y-1.5">
+                        <span class="block w-6 h-0.5 bg-[#FF5E00] group-hover:w-8 transition-all"></span>
+                        <span class="block w-8 h-0.5 bg-[#FF5E00]"></span>
+                        <span class="block w-5 h-0.5 bg-[#FF5E00] group-hover:w-8 transition-all"></span>
+                    </div>
+                </button>
+                <div class="h-8 w-[1px] bg-white/10 mx-2"></div>
+                <div class="flex items-center gap-3">
+                    <img src="https://r2-bucket.flowith.net/f/409dbcf7492a515e/minimalist_tech_logo_design_index_0%401024x1024.jpeg" alt="Logo" class="w-10 h-10 rounded-lg object-cover shadow-[0_0_15px_rgba(255,94,0,0.3)]">
+                    <span class="text-xl font-bold tracking-tighter hidden sm:block">TECH<span class="text-[#FF5E00]">PLATFORM</span></span>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-reverse space-x-8 text-sm font-medium text-gray-400">
+                <a href="#" class="hover:text-white transition-colors relative group">المقالات</a>
+                <a href="#" class="hover:text-white transition-colors relative group">التحديثات</a>
+                <a href="admin.html" class="bg-[#FF5E00] text-black px-6 py-2.5 rounded-full font-bold hover:shadow-[0_0_20px_rgba(255,94,0,0.5)] transition-all transform active:scale-95">دخول المشرف</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="relative h-screen flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0 hero-parallax">
+                <img src="https://r2-bucket.flowith.net/f/1a7bea2662f6eb9b/tech_hero_background_4k_index_0%404096x2286.jpeg" alt="Hero" class="w-full h-[120%] object-cover opacity-60 scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/40 to-transparent"></div>
+            </div>
+            
+            <div class="container mx-auto px-6 relative z-10 text-center">
+                <div class="inline-block px-4 py-1.5 rounded-full border border-[#FF5E00]/30 bg-[#FF5E00]/10 text-[#FF5E00] text-xs font-bold uppercase tracking-widest mb-6 opacity-0 translate-y-4 reveal-up">
+                    منصة الجيل القادم 2026
+                </div>
+                <h1 id="hero-title" class="text-5xl md:text-8xl font-bold mb-6 leading-tight opacity-0 translate-y-10">
+                    مستقبل <span class="text-[#FF5E00] glow-text">التقنية</span> <br>بين يديك
+                </h1>
+                <p id="hero-sub" class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-10 opacity-0 translate-y-10 leading-relaxed">
+                    منصة متكاملة لتطبيقات APK، الأدوات البرمجية، والكورسات الاحترافية بمعايير عالمية وأداء فائق السرعة.
+                </p>
+                <div id="hero-btns" class="flex flex-col sm:flex-row gap-6 justify-center opacity-0 translate-y-10">
+                    <button class="bg-[#FF5E00] text-white px-10 py-4 rounded-2xl text-lg font-bold shadow-[0_0_30px_rgba(255,94,0,0.3)] hover:scale-105 transition-all">تصفح التطبيقات</button>
+                    <button class="bg-white/5 backdrop-blur-md border border-white/10 text-white px-10 py-4 rounded-2xl text-lg font-bold hover:bg-white/10 hover:border-white/20 transition-all">المقالات التقنية</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 bg-[#0A0A0A]">
+            <div class="container mx-auto px-6">
+                <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8"></div>
+            </div>
+        </section>
+
+        <section class="py-32 bg-[#2D2D2D]/10 border-y border-white/5">
+            <div class="container mx-auto px-6">
+                <div id="content-feed" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 min-h-[400px]"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#0A0A0A] border-t border-white/5 pt-32 pb-12">
+        <div class="container mx-auto px-6 text-center md:text-right">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-24">
+                <div class="col-span-1 md:col-span-2">
+                    <img src="https://r2-bucket.flowith.net/f/409dbcf7492a515e/minimalist_tech_logo_design_index_0%401024x1024.jpeg" class="w-20 h-20 rounded-2xl mb-8 mx-auto md:mx-0 shadow-[0_0_30px_rgba(255,94,0,0.2)]">
+                    <h3 class="text-2xl font-bold mb-4">TECH<span class="text-[#FF5E00]">PLATFORM</span></h3>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-8 text-xl">تواصل مباشر</h4>
+                    <a href="mailto:Alias.soufian@gmail.com" class="text-[#FF5E00] text-lg font-mono font-bold hover:underline block mb-8">Alias.soufian@gmail.com</a>
+                </div>
+            </div>
+            <p class="text-sm text-gray-500">&copy; 2026 جميع الحقوق محفوظة لمنصة TECHPLATFORM</p>
+        </div>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

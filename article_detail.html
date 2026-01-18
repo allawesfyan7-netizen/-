@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المقال | TECHPLATFORM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#0A0A0A] text-gray-100 font-['IBM_Plex_Sans_Arabic']">
+
+    <header class="h-20 border-b border-white/5 flex items-center fixed top-0 w-full z-50 bg-[#0A0A0A]/80 backdrop-blur-lg">
+        <div class="container mx-auto px-6 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <i data-lucide="arrow-right" class="w-6 h-6 text-[#FF5E00] group-hover:-translate-x-2 transition-transform"></i>
+                <span class="font-bold">العودة للرئيسية</span>
+            </a>
+            <div class="flex items-center gap-2">
+                <img src="https://r2-bucket.flowith.net/f/409dbcf7492a515e/minimalist_tech_logo_design_index_0%401024x1024.jpeg" class="w-8 h-8 rounded-lg">
+                <span class="text-lg font-bold">TECH<span class="text-[#FF5E00]">PLATFORM</span></span>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-32 pb-20">
+        <div id="content-container" class="container mx-auto px-6 max-w-4xl opacity-0">
+            <!-- Dynamic Content Load -->
+        </div>
+    </main>
+
+    <footer class="bg-white/5 border-t border-white/5 py-20 text-center">
+        <p class="text-gray-500 font-bold">&copy; 2026 TECHPLATFORM. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script type="module">
+        import { getStoredArticles } from './data.js';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            
+            const params = new URLSearchParams(window.location.search);
+            const id = parseInt(params.get('id'));
+            const articles = getStoredArticles();
+            const article = articles.find(a => a.id === id);
+
+            const container = document.getElementById('content-container');
+
+            if (!article) {
+                container.innerHTML = `
+                    <div class="text-center py-20">
+                        <h1 class="text-4xl font-bold mb-6">المقال غير موجود</h1>
+                        <a href="index.html" class="text-[#FF5E00] font-bold underline">العودة للرئيسية</a>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <article>
+                        <div class="mb-12">
+                            <span class="bg-[#FF5E00]/10 text-[#FF5E00] px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border border-[#FF5E00]/20">${article.category}</span>
+                            <h1 class="text-4xl md:text-6xl font-black mt-8 mb-6 leading-tight">${article.title}</h1>
+                            <div class="flex flex-wrap items-center gap-6 text-gray-500 text-sm">
+                                <div class="flex items-center gap-2"><i data-lucide="user" class="w-4 h-4"></i><span>بواسطة ${article.author}</span></div>
+                                <div class="flex items-center gap-2"><i data-lucide="calendar" class="w-4 h-4"></i><span>${article.date}</span></div>
+                                ${article.version ? `<div class="flex items-center gap-2 text-green-500"><i data-lucide="package" class="w-4 h-4"></i><span>إصدار ${article.version}</span></div>` : ''}
+                            </div>
+                        </div>
+
+                        <img src="${article.image}" class="w-full h-[450px] object-cover rounded-[2.5rem] mb-16 border border-white/5 shadow-2xl">
+
+                        <div class="article-content text-gray-300">
+                            <p class="text-xl text-white mb-8 font-medium leading-relaxed">${article.excerpt || ''}</p>
+                            <div class="space-y-6">
+                                ${article.content ? article.content.replace(/\n/g, '<br>') : 'لا يوجد محتوى إضافي.'}
+                            </div>
+                            
+                            ${article.type === 'apk' ? `
+                                <div class="mt-16 p-8 bg-white/5 border border-[#FF5E00]/30 rounded-3xl flex flex-col items-center text-center">
+                                    <h3 class="text-2xl font-bold mb-4">جاهز للتحميل؟</h3>
+                                    <p class="text-gray-400 mb-8">حجم الملف التقريبي: ${article.size || 'غير معروف'}</p>
+                                    <button class="bg-[#FF5E00] text-black font-black px-12 py-5 rounded-2xl flex items-center gap-4 hover:scale-105 transition-all">
+                                        <i data-lucide="download" class="w-6 h-6"></i>
+                                        بدء التحميل الآمن
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </article>
+                `;
+                lucide.createIcons();
+            }
+
+            gsap.to(container, { opacity: 1, y: 0, duration: 1, ease: 'power2.out' });
+        });
+    </script>
+</body>
+</html>

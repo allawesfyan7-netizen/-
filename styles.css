@@ -1,0 +1,110 @@
+:root {
+    --accent: #FF5E00;
+    --bg-dark: #0A0A0A;
+    --surface: #2D2D2D;
+    --admin-sidebar: #111111;
+}
+
+* { scroll-behavior: smooth; }
+
+body {
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) var(--bg-dark);
+}
+
+.glow-text {
+    text-shadow: 0 0 40px rgba(255, 94, 0, 0.4);
+}
+
+/* Enterprise Sidebar Logic */
+.admin-sidebar-container {
+    transform: translateX(100%);
+}
+
+body.sidebar-active .admin-sidebar-container {
+    transform: translateX(0);
+}
+
+@media (min-width: 1024px) {
+    .admin-sidebar-container {
+        transform: translateX(0);
+    }
+}
+
+/* Enterprise Nav Items */
+.admin-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1.5rem;
+    color: #6b7280;
+    border-radius: 1rem;
+    font-size: 0.925rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.admin-nav-item:hover {
+    background: rgba(255, 255, 255, 0.03);
+    color: white;
+}
+
+.admin-nav-item.active {
+    background: linear-gradient(90deg, rgba(255, 94, 0, 0.1) 0%, transparent 100%);
+    color: var(--accent);
+    border-right: 3px solid var(--accent);
+    border-radius: 0 1rem 1rem 0;
+}
+
+/* Stats & UI Elements */
+.admin-stat-card {
+    background: #111111;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    border-radius: 2rem;
+    transition: transform 0.3s ease;
+}
+
+.admin-stat-card:hover { transform: translateY(-4px); }
+
+/* Article Typography */
+.article-content { line-height: 1.8; font-size: 1.1rem; }
+.article-content pre {
+    background: #000;
+    padding: 2rem;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.05);
+    margin: 2rem 0;
+    font-family: 'Fira Code', monospace;
+}
+
+/* Security Verified Badge Pulse */
+.security-pulse {
+    filter: drop-shadow(0 0 4px rgba(34, 197, 94, 0.4));
+}
+
+.security-badge-container {
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.05);
+}
+
+/* Optimize Transitions */
+.admin-view {
+    will-change: transform, opacity;
+}
+
+.hidden { display: none !important; }
+
+/* Filter Buttons Styling */
+.filter-btn {
+    padding: 0.5rem 1.5rem;
+    border-radius: 0.85rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #9ca3af;
+    transition: all 0.3s ease;
+}
+
+.filter-btn.active {
+    background: var(--accent);
+    color: black;
+}
